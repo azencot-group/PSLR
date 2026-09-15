@@ -1,0 +1,25 @@
+# Data files (download separately, see README)
+data/*
+!data/.gitkeep
+
+# Outputs
+saved_models/
+recon_cache*/
+cache/
+experiments/imputation_results/
+slurm_logs/
+
+# Logging
+wandb/
+mlruns/
+neptune/
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE / OS
+.idea/
+.vscode/
+.cursor/
+.DS_Store

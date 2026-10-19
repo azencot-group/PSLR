@@ -17,7 +17,7 @@ Regular time-series generation from irregular data is typically reduced to one-s
 
 ### Prerequisites
 
-- Python 3.11+
+- Python 3.11 (TensorFlow 2.15, used by the predictive-score metric, does not support 3.12+)
 - CUDA-capable GPU (recommended)
 
 ### Setup
@@ -185,15 +185,18 @@ To use W&B logging:
 
 ## Dependencies
 
-- `torch>=2.7.1`
-- `numpy>=1.24.3`
+- `torch==2.7.1`
+- `numpy>=1.24.3,<2`
 - `scipy>=1.11.2`
 - `scikit-learn>=1.3.0`
 - `statsmodels>=0.14.0`
+- `tensorflow==2.15.1` (predictive-score metric)
 - `omegaconf>=2.3.0`
+- `PyYAML>=6.0`
 - `Pillow>=10.0.0`
+- `matplotlib>=3.7`
 - `tqdm>=4.66.1`
-- `wandb`
+- `wandb` (optional logging)
 
 ## Project Structure
 

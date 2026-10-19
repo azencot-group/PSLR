@@ -3,6 +3,18 @@ import argparse
 import sys
 import torch
 
+
+def str2bool(value):
+    if isinstance(value, bool):
+        return value
+    v = str(value).strip().lower()
+    if v in ('true', 't', 'yes', 'y', '1'):
+        return True
+    if v in ('false', 'f', 'no', 'n', '0', ''):
+        return False
+    raise argparse.ArgumentTypeError(f'Expected a boolean value, got {value!r}')
+
+
 def parse_args_irregular():
     """
     Parse arguments for unconditional models
@@ -15,9 +27,9 @@ def parse_args_irregular():
     parser.add_argument('--seed', type=int, default=0, help='random seed')
     parser.add_argument('--num_workers', default=4, type=int,
                         help='Number of workers to use for dataloader')
-    parser.add_argument('--resume', type=bool, default=False, help='resume from checkpoint')
+    parser.add_argument('--resume', type=str2bool, default=False, help='resume from checkpoint')
     parser.add_argument('--log_dir', default='./logs', help='path to save logs')
-    parser.add_argument('--wandb', type=bool, default=True, help='use wandb logger')
+    parser.add_argument('--wandb', type=str2bool, default=False, help='use wandb logger')
     parser.add_argument('--missing_rate', type=float, default=0.0)
     parser.add_argument('--tags', type=str, default=['30 missing rate'], help='tags for wandb logger', nargs='+')
 
@@ -76,7 +88,7 @@ def parse_args_irregular():
     parser.add_argument('--ch_mult', type=int, help='ch mut', nargs='+')
     parser.add_argument('--attn_resolution', type=int, help='attn_resolution', nargs='+')
     parser.add_argument('--diffusion_steps', type=int, help='number of diffusion steps')
-    parser.add_argument('--ema', type=bool, help='use ema')
+    parser.add_argument('--ema', type=str2bool, help='use ema')
     parser.add_argument('--ema_warmup', type=int, help='ema warmup')
 
     # --- TST ---
@@ -97,10 +109,10 @@ def parse_args_irregular():
     parser.add_argument('--activation', type=str, choices=['relu', 'gelu'], default='gelu', help='activation function')
     parser.add_argument('--norm', type=str, choices=['BatchNorm', 'LayerNorm'], default='BatchNorm',
                         help='normalization type')
-    parser.add_argument('--freeze', type=bool, default=False, help='freeze transformer layers')
+    parser.add_argument('--freeze', type=str2bool, default=False, help='freeze transformer layers')
 
     parser.add_argument('--ts_rate', type=float, default=0, help='teacher forcing rate for tst')
-    parser.add_argument('--save_model', type=bool, default=False, help='save model')
+    parser.add_argument('--save_model', type=str2bool, default=False, help='save model')
     parser.add_argument('--gaussian_noise_level', type=float, default=0.0, help='noise level injected to the original data')
     parser.add_argument('--noise_level', type=float, default=0.0, help='observation noise level (sigma_obs) for E-step denoising')
     parser.add_argument('--noise_timestep', type=float, default=None, 
@@ -144,9 +156,9 @@ def parse_args_irregular():
                         help='Directory to cache reconstructed datasets per EM iteration')
     parser.add_argument('--num_posterior_samples', type=int, default=1,
                         help='Number of posterior samples per observation in E-step')
-    parser.add_argument('--use_tst_conditioning', type=bool, default=True,
+    parser.add_argument('--use_tst_conditioning', type=str2bool, default=True,
                         help='Use TST completion as conditioning signal')
-    parser.add_argument('--freeze_tst_after_pretrain', type=bool, default=True,
+    parser.add_argument('--freeze_tst_after_pretrain', type=str2bool, default=True,
                         help='Freeze TST encoder/decoder after initial pretraining')
     parser.add_argument('--no_freeze_tst', action='store_true', default=False,
                         help='Do NOT freeze TST encoder/decoder after initial pretraining')
@@ -154,7 +166,7 @@ def parse_args_irregular():
                         help='Corruption rate for EM M-step pairs (default: same as missing_rate)')
     parser.add_argument('--em_noise_level', type=float, default=None,
                         help='Gaussian noise level for EM M-step pairs (default: same as gaussian_noise_level)')
-    parser.add_argument('--train_uncond_after_em', type=bool, default=True,
+    parser.add_argument('--train_uncond_after_em', type=str2bool, default=True,
                         help='Train unconditional model on final reconstructions after EM')
     parser.add_argument('--no_train_uncond', action='store_true', default=False,
                         help='Do NOT train unconditional model after EM')
@@ -326,7 +338,7 @@ def parse_args_irregular():
                         help='Weight for trend total-variation smoothness penalty')
     parser.add_argument('--lambda_spectral', type=float, default=0.05,
                         help='Weight for seasonal spectral matching penalty')
-    parser.add_argument('--use_component_loss', type=bool, default=True,
+    parser.add_argument('--use_component_loss', type=str2bool, default=True,
                         help='Use component-aware loss (trend TV + spectral) in M-step')
     # TCPS (run_diffem_trajectory_correction.py)
     parser.add_argument('--tcps_correction_strength', type=float, default=1.0,

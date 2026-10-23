@@ -20,7 +20,7 @@ Regular time-series generation from irregular data is typically reduced to one-s
 
 ### Prerequisites
 
-- Python 3.11 (TensorFlow 2.15, used by the predictive-score metric, does not support 3.12+)
+- Python 3.11
 - CUDA-capable GPU (recommended)
 
 ### Setup

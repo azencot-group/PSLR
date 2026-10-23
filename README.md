@@ -228,9 +228,9 @@ To use W&B logging:
 ## BibTeX
 
 ```bibtex
-@article{fadlon2026closingtheloop,
+@article{arbiv2026closingtheloop,
   title={Closing the Loop: Co-Evolving EM for Irregular Time Series Generation in Lifted Representations},
-  author={Fadlon, Gal and Arbiv, Idan and Azencot, Omri},
+  author={Arbiv, Idan and Fadlon, Gal and Azencot, Omri},
   journal={Advances in Neural Information Processing Systems},
   volume={TODO},
   pages={TODO},

@@ -1,9 +1,12 @@
-# PSLR
+# Closing the Loop: Co-Evolving EM for Irregular Time Series Generation in Lifted Representations
 
 [![NeurIPS 2026](https://img.shields.io/badge/Conference-NeurIPS%202026-blue)]()
+[![Web App](https://img.shields.io/badge/Web%20App-Live-green)](https://imageni2r.vercel.app/closing-the-loop)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)]()
 
-## Closing the Loop: Co-Evolving EM for Irregular Time Series Generation in Lifted Representations
+## PSLR: Posterior Sampling for Lifted Representations
+
+### [Project Website](https://imageni2r.vercel.app/closing-the-loop)
 
 **PSLR** (Posterior Sampling for Lifted Representations) is a closed-loop framework that generates **regular time series from irregularly-sampled, corrupted data**. Instead of the standard open-loop recipe — impute once, freeze the completions, train a generator — PSLR closes the imputer–generator loop with a **co-evolving Monte Carlo EM** algorithm: each E-step samples missing values from the posterior of the current diffusion generator, and each M-step retrains the generator on these completions with standard unconditional training. It achieves **state-of-the-art generative performance** across ten datasets and four corruption regimes.
 
@@ -121,7 +124,7 @@ python run_co_evolving_em.py --config ./configs/seq_len_768/[dataset_name].yaml 
 - `ettm1`, `ettm2` - Electricity Transformer Temperature (15-minute)
 - `weather` - Weather measurements
 - `stock` - Stock price data
-- `sine` - Synthetic sine wave data
+- `sine` - Synthetic sine wave data (generated on the fly, no file needed)
 - `mujoco` - Physics simulation data
 
 ### Important Parameters
@@ -154,14 +157,22 @@ Each contains dataset-specific YAML files with optimized hyperparameters.
 # configs/seq_len_24/etth1.yaml
 epochs: 1000
 batch_size: 128
+first_epoch: 30
 learning_rate: 0.0001
+weight_decay: 0.00001
 dataset: ETTh1
 seq_len: 24
 delay: 3
 embedding: 8
 img_resolution: 8
+attn_resolution: [8, 4, 2]
 input_channels: 7
+unet_channels: 128
+ch_mult: [1,2,2,2]
 diffusion_steps: 18
+ema: true
+ema_warmup: 100
+logging_iter: 10
 ```
 
 ## Results
@@ -174,7 +185,9 @@ Models are automatically saved when achieving best discriminative scores. Checkp
 - Evaluation scores
 - Training arguments
 
-Saved models location: `./saved_models/{method}/{corruption}/{missing_type}/{dataset}/seq_len_{length}/`
+Saved models location: `./saved_models/{method}/{corruption_type}/{missing_type}/{dataset}/seq_len_{length}/missing_{rate}/` (only the best checkpoint is kept). Pass `--save_models_root ""` to disable saving.
+
+Note: the discriminative score is computed at every evaluation; the predictive, FID and correlation scores are computed only when a new best checkpoint is saved, so they are not reported when saving is disabled.
 
 ## Weights & Biases Integration
 

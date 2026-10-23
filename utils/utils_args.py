@@ -31,7 +31,7 @@ def parse_args_irregular():
     parser.add_argument('--log_dir', default='./logs', help='path to save logs')
     parser.add_argument('--wandb', type=str2bool, default=False, help='use wandb logger')
     parser.add_argument('--missing_rate', type=float, default=0.0)
-    parser.add_argument('--tags', type=str, default=['30 missing rate'], help='tags for wandb logger', nargs='+')
+    parser.add_argument('--tags', type=str, default=[], help='tags for wandb logger', nargs='+')
 
     # --- diffusion process --- #
     parser.add_argument('--beta1', type=float, default=1e-5, help='value of beta 1')
